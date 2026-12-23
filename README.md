@@ -20,6 +20,6 @@ Na Vercel adres obrazu Open Graph korzysta z domeny produkcyjnej udostępnionej 
 - Treści usług, realizacji, FAQ i opinii znajdują się w osobnych plikach w `src/data`.
 - W `src/data/rates.ts` zmienisz stawki, dopłaty, mnożniki kondygnacji i margines kalkulacji. Pierwsza usługa w tabeli uwzględnia materiał i grubość. Kalkulator zaokrągla oba krańce przedziału zł/m² przed przemnożeniem przez powierzchnię.
 - Komponenty React w `src` są pogrupowane według sekcji. Animacjami sterują GSAP, ScrollTrigger i SplitText w `motion.ts`. Po włączeniu ograniczenia ruchu w systemie treść jest od razu widoczna.
-- Paleta, typografia i odstępy znajdują się w `src/_base.scss`. Pliki `_sections.scss` i `_mobile.scss` zawierają układy sekcji i reguły responsywne.
-- Lokalne fonty Manrope, Barlow Condensed i IBM Plex Mono są dostarczane przez Fontsource. Zdjęcia w `public/images` mają warianty 640, 1200 i 1920 px. Autorów i licencję opisuje [IMAGE_CREDITS.md](IMAGE_CREDITS.md).
+- Paleta, typografia i odstępy znajdują się w `src/_base.scss`. Plik `src/_hero.scss` odpowiada za otwarcie strony i interaktywne oznaczenia materiałów. Ich współrzędne w `src/intro.tsx` podano w procentach pełnego kadru. Pozostałe układy i reguły responsywne znajdują się w `_sections.scss` i `_mobile.scss`.
+- Lokalne fonty Manrope i IBM Plex Mono są dostarczane przez Fontsource. Zdjęcia w `public/images` mają warianty 640, 1200 i 1920 px. Autorów i licencję opisuje [IMAGE_CREDITS.md](IMAGE_CREDITS.md).
 - Zamiast nieudokumentowanego porównania przed i po zastosowano interaktywny schemat ETICS. Grubości warstw na ilustracji są poglądowe.

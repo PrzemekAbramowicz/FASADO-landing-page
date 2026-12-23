@@ -1,6 +1,9 @@
 import { useState } from "react";
 import {
   MapPin,
+  Calculator,
+  Plus,
+  ArrowDown,
   ArrowDownRight,
   Layers,
   Users,
@@ -8,59 +11,122 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { projects } from "./data/projects";
-import { num, Photo, CTA, Arrows, useSwipe, Heading } from "./ui";
+import { num, Photo, Arrows, useSwipe, Heading } from "./ui";
+// Coordinates refer to the full photograph, before cropping.
+const details = [
+  [
+    [32, 44, "Drewniana podbitka"],
+    [61, 54, "Tynk silikonowy"],
+  ],
+  [
+    [33, 35, "Okładzina grafitowa"],
+    [52, 46, "Obramowanie okna"],
+  ],
+  [
+    [34, 51, "Styropian grafitowy"],
+    [56, 51, "Tynk drobnoziarnisty"],
+  ],
+] as const;
+
 export function Hero() {
-  const [index, set] = useState(0),
-    move = (d: number) => set((i) => (i + 3 + d) % 3);
+  const [index, set] = useState(0);
+  const [selected, select] = useState<number | null>(null);
+  function move(d: number) {
+    set((i) => (i + 3 + d) % 3);
+    select(null);
+  }
   return (
-    <section className="hero" aria-label="FASADO">
+    <section className="hero wrap" aria-label="FASADO">
       <div className="copy">
-        <div className="tag">
-          Elewacje i termomodernizacja <span>/</span> Mazowieckie
-        </div>
         <h1>
-          {["Solidna", "elewacja.", "Komfort", "na lata."].map((line) => (
-            <span key={line}>
-              <b>{line} </b>
-            </span>
-          ))}
+          <span>
+            <b>Solidna elewacja. </b>
+          </span>
+          <span>
+            <b>
+              Komfort{" "}
+              <em>
+                na lata.
+                <svg
+                  viewBox="0 0 300 24"
+                  preserveAspectRatio="none"
+                  aria-hidden="true"
+                >
+                  <path d="M4 20Q120 -1 295 9" />
+                </svg>
+              </em>
+            </b>
+          </span>
         </h1>
-        <p>
-          Ocieplamy i wykańczamy domy na terenie Warszawy i okolic. Od
-          pierwszych pomiarów po ostatnią warstwę tynku.
-        </p>
-        <div className="actions">
-          <CTA>Wyceń swoją elewację</CTA>
-          <a className="link" href="#realizacje">
-            Zobacz realizacje <ArrowDownRight />
-          </a>
+        <div className="summary">
+          <p>
+            Ocieplamy i wykańczamy domy na terenie Warszawy i okolic. Od
+            pierwszych pomiarów po ostatnią warstwę tynku.
+          </p>
+          <div className="actions">
+            <a className="cta" href="#wycena">
+              <Calculator />
+              Wyceń swoją elewację
+            </a>
+            <a className="link" href="#realizacje">
+              Zobacz realizacje <ArrowDown />
+            </a>
+          </div>
         </div>
       </div>
-      <div className="stage" {...useSwipe(move)}>
+      <div
+        className="stage"
+        {...useSwipe(move)}
+        onClick={() => select(null)}
+        onKeyDown={(e) => {
+          if (e.key === "Escape") select(null);
+        }}
+      >
         {projects.slice(0, 3).map((p, i) => (
           <div
             className={"slide " + (i === index ? "active" : "")}
             aria-hidden={i !== index}
+            inert={i !== index}
             key={p.image}
           >
-            <Photo
-              name={p.image}
-              alt={p.alt}
-              main={i === 0}
-              sizes="(max-width:760px) 100vw, 57vw"
-            />
+            <div className="canvas">
+              <Photo
+                name={p.image}
+                alt={p.alt}
+                main={i === 0}
+                sizes="(max-width: 760px) 140vw, (max-width: 1600px) 94vw, 1440px"
+              />
+              {details[i].map(([x, y, label], point) => (
+                <button
+                  type="button"
+                  className="pin"
+                  key={label}
+                  aria-label={label}
+                  aria-expanded={point === selected}
+                  style={{ left: x + "%", top: y + "%" }}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    select(selected === point ? null : point);
+                  }}
+                >
+                  <Plus />
+                  <span>{label}</span>
+                </button>
+              ))}
+            </div>
           </div>
         ))}
         <div className="controls">
-          <div className="count">
-            {num(index)} <span>/ 03</span>
-          </div>
-          <div className="track">
-            <i style={{ width: ((index + 1) * 100) / 3 + "%" }} />
-          </div>
           <div className="place" aria-live="polite">
             <MapPin />
             {projects[index].city}
+          </div>
+          <div className="count">
+            {num(index)}{" "}
+            <div className="track">
+              <i style={{ width: ((index + 1) * 100) / 3 + "%" }} />
+            </div>{" "}
+            03
           </div>
           <Arrows move={move} label="Zdjęcie" />
         </div>
@@ -102,7 +168,7 @@ export function About() {
         </div>
       </div>
       <div>
-        <Heading label="01 / O nas">
+        <Heading label="O nas">
           Dobry efekt zaczyna się pod powierzchnią.
         </Heading>
         <p>

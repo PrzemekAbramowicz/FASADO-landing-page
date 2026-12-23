@@ -21,12 +21,12 @@ export function useMotion() {
         stagger: 0.08,
       });
       gsap.from(".stage", {
-        clipPath: "inset(0 100% 0 0)",
+        clipPath: "inset(0 0 100% 0 round 28px)",
         duration: 0.85,
         ease: "power3.inOut",
         clearProps: "clipPath",
       });
-      gsap.from(".stage .active img", {
+      gsap.from(".stage .active .canvas", {
         scale: 1.07,
         duration: 1.5,
         ease: "power2.out",
@@ -47,16 +47,14 @@ export function useMotion() {
             }),
         });
       });
-      gsap.utils
-        .toArray<HTMLElement>(".reveal")
-        .forEach((el) =>
-          gsap.from(el, {
-            clipPath: "inset(0 0 100% 0)",
-            duration: 0.85,
-            ease: "power3.out",
-            scrollTrigger: { trigger: el, start: "top 96%", once: true },
-          }),
-        );
+      gsap.utils.toArray<HTMLElement>(".reveal").forEach((el) =>
+        gsap.from(el, {
+          clipPath: "inset(0 0 100% 0)",
+          duration: 0.85,
+          ease: "power3.out",
+          scrollTrigger: { trigger: el, start: "top 96%", once: true },
+        }),
+      );
       gsap.utils.toArray<HTMLElement>("[data-value]").forEach((el) => {
         const counter = { n: 0 };
         gsap.to(counter, {

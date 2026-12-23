@@ -22,7 +22,7 @@ export function Services({ request }: { request: RequestQuote }) {
   return (
     <section className="dark pad" id="uslugi">
       <div className="wrap">
-        <Heading label="02 / Nasze usługi">
+        <Heading label="Nasze usługi">
           Wszystko, czego potrzebuje Twój dom.
         </Heading>
         <div className="split">
@@ -153,7 +153,7 @@ export function Projects() {
   const [index, set] = useState(-1);
   return (
     <section className="wrap pad" id="realizacje">
-      <Heading label="03 / Realizacje">Efekty naszej pracy.</Heading>
+      <Heading label="Realizacje">Efekty naszej pracy.</Heading>
       <div className="gallery">
         {projects.map((p, i) => (
           <button onClick={() => set(i)} key={p.city}>

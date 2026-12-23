@@ -126,7 +126,7 @@ export function InsulationLayers() {
                   height="210"
                   transform={`translate(${w} ${w / 2}) skewY(-26.565)`}
                   fill={"url(#material" + i + ")"}
-                  stroke={i === current ? "#ff5c1a" : "#777"}
+                  stroke={i === current ? "var(--green)" : "#777"}
                   strokeWidth={current === i ? 3 : 1}
                 />
                 <path d="M25 205v45" stroke="#444" />
@@ -134,7 +134,7 @@ export function InsulationLayers() {
                   cx="25"
                   cy="265"
                   r="18"
-                  fill={i === current ? "#ff5c1a" : "#202326"}
+                  fill={i === current ? "var(--green)" : "var(--ink)"}
                 />
                 <text x="25" y="270" textAnchor="middle" fill="white">
                   {num(i)}
@@ -168,7 +168,7 @@ const steps = [
 export function Process() {
   return (
     <section id="proces" className="wrap pad">
-      <Heading label="04 / Proces">
+      <Heading label="Jak pracujemy">
         Od pierwszej rozmowy do gotowej elewacji.
       </Heading>
       <ol>

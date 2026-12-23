@@ -1,0 +1,531 @@
+@media (min-width: 1650px) {
+  .hero {
+    grid-template-columns: calc(50% - 96px) 1fr;
+  }
+  .copy {
+    padding-right: 36px;
+  }
+}
+@media (max-width: 1180px) {
+  :root {
+    --edge: 4vw;
+  }
+  .wrap {
+    width: 92%;
+  }
+  header nav {
+    gap: 16px;
+  }
+  header .actions {
+    gap: 12px;
+  }
+  .hero {
+    grid-template-columns: 45% 55%;
+  }
+  .copy .actions {
+    gap: 16px;
+  }
+  .copy .cta {
+    padding: 0 16px;
+    gap: 12px;
+  }
+  .stats .wrap > div + div {
+    padding-left: 2vw;
+  }
+  .stats .wrap > div > span {
+    max-width: 8.2em;
+  }
+  .split {
+    gap: 5%;
+  }
+  .foot {
+    gap: 2%;
+  }
+}
+@media (max-width: 1030px) {
+  header nav {
+    display: none;
+  }
+  .hamburger {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+  }
+  .actions .hamburger svg {
+    width: 30px;
+    height: 30px;
+  }
+  header .actions {
+    gap: 24px;
+  }
+  .hero {
+    min-height: clamp(600px, 80svh, 775px);
+  }
+  h1 {
+    font-size: 10vw;
+  }
+  .copy .tag {
+    font-size: 1.04vw;
+    gap: 0.45em;
+  }
+  .copy .cta,
+  .copy .link {
+    font-size: 1.38vw;
+  }
+  .copy p {
+    font-size: 1.65vw;
+  }
+  .stats .wrap > div {
+    flex-direction: column;
+    align-items: start;
+    gap: 10px;
+    flex: 1;
+  }
+  .stats .wrap > div + div {
+    padding-left: 4vw;
+  }
+  .stats .wrap > div > span {
+    max-width: 11em;
+  }
+  .controls {
+    left: 5%;
+    right: 5%;
+    gap: 14px;
+  }
+  .track {
+    width: 15%;
+  }
+  .split {
+    gap: 4%;
+  }
+  .fields > div,
+  #kontakt .formgrid,
+  ul {
+    grid-template-columns: 1fr;
+  }
+  .foot {
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 36px;
+  }
+  .foot > div:first-child {
+    grid-column: span 2;
+  }
+  .up {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: end;
+  }
+  #proces ol {
+    gap: 15px;
+  }
+  ol li {
+    padding-right: 0;
+  }
+  #kontakt form,
+  aside {
+    padding: 24px;
+  }
+  .fields .size {
+    grid-template-columns: auto auto;
+  }
+}
+@media (max-width: 760px) {
+  :root {
+    --edge: 5.3vw;
+    --head: 68px;
+    --space: 64px;
+  }
+  html {
+    scroll-padding-top: 62px;
+    scroll-padding-bottom: 72px;
+  }
+  .wrap {
+    width: 89.4%;
+  }
+  header .actions > .phone {
+    display: none;
+  }
+  header .actions {
+    gap: 8px;
+  }
+  header .actions > .cta {
+    font-size: 12px;
+    padding: 0 12px;
+    gap: 6px;
+  }
+  header.small .wrap {
+    height: 60px;
+  }
+  .logo {
+    width: 142px;
+  }
+  .hamburger {
+    margin-right: 0;
+  }
+  .hero {
+    display: block;
+  }
+  .copy {
+    padding: 34px var(--edge) 32px;
+  }
+  .copy .tag {
+    font-size: clamp(9px, 2.38vw, 12px);
+    gap: 0.6em;
+  }
+  h1 {
+    font-size: clamp(72px, 19.5vw, 110px);
+    margin-top: 22px;
+  }
+  .copy p {
+    font-size: clamp(15px, 3.8vw, 18px);
+    margin: 20px 0;
+    max-width: 30em;
+    line-height: 1.5;
+  }
+  .copy .actions {
+    gap: 5vw;
+  }
+  .copy .cta,
+  .copy .link {
+    font-size: clamp(13px, 3.35vw, 16px);
+    gap: 7px;
+  }
+  .stage {
+    height: clamp(340px, 89vw, 530px);
+  }
+  .stage:before {
+    width: 23px;
+    height: 23px;
+  }
+  .controls {
+    gap: 12px;
+    bottom: 6%;
+  }
+  .count {
+    font-size: 13px;
+  }
+  .place {
+    gap: 4px;
+    font-size: 14px;
+  }
+  .track {
+    width: 15%;
+  }
+  .arrows button {
+    height: 44px;
+  }
+  .stats .wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    row-gap: 32px;
+  }
+  .stats .wrap > div:nth-child(odd) {
+    padding-left: 0;
+    border: 0;
+  }
+  .stats .wrap > div:nth-child(even) {
+    padding-left: 7vw;
+  }
+  .stats .wrap > div > span {
+    max-width: 10em;
+  }
+  .split,
+  #faq {
+    grid-template-columns: 100%;
+    gap: 32px;
+  }
+  h2 {
+    font-size: clamp(42px, 10.8vw, 66px);
+    margin: 18px 0 26px;
+  }
+  .pair {
+    order: 2;
+    min-height: 0;
+    height: 100vw;
+  }
+  ul {
+    gap: 16px;
+  }
+  .servicePhotos {
+    display: none;
+  }
+  .fold img {
+    display: block;
+    height: 56vw;
+    margin-bottom: 16px;
+  }
+  #uslugi article button {
+    gap: 12px;
+    font-size: clamp(19px, 5vw, 25px);
+  }
+  .gallery {
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+    button {
+      width: 100%;
+      i {
+        opacity: 1;
+        transform: none;
+        width: 42px;
+        height: 42px;
+        bottom: 12px;
+        right: 12px;
+      }
+      strong {
+        margin: 16px 0 6px;
+      }
+    }
+  }
+  .lightbox .large {
+    height: 48svh;
+  }
+  .lightbox .caption {
+    flex-direction: column-reverse;
+    align-items: start;
+    padding: 16px;
+    gap: 12px;
+  }
+  .diagram svg {
+    margin: 0;
+    width: 100%;
+  }
+  .diagram .info {
+    min-height: 0;
+  }
+  #proces h2 {
+    max-width: 12em;
+  }
+  #proces ol {
+    grid-template-columns: 1fr;
+    gap: 26px;
+    margin-top: 36px;
+    &:before,
+    &:after {
+      width: 2px;
+      height: 100%;
+    }
+    &:after {
+      transform: scaleY(var(--progress, 1));
+      transform-origin: top;
+    }
+    li {
+      padding: 0 0 0 75px;
+      &:before {
+        top: 7px;
+        left: -5px;
+      }
+    }
+    strong {
+      position: absolute;
+      left: 20px;
+      top: 0;
+      font-size: 36px;
+      flex-direction: column;
+      gap: 12px;
+    }
+    h3 {
+      margin: 0 0 8px;
+    }
+    p {
+      font-size: 14px;
+    }
+  }
+  .fields {
+    gap: 16px;
+  }
+  .fields small {
+    margin-top: -10px;
+  }
+  aside .cta {
+    padding: 0 12px;
+    gap: 8px;
+    width: 100%;
+  }
+  aside strong {
+    font-size: clamp(30px, 8.5vw, 52px);
+  }
+  #faq {
+    gap: 0;
+  }
+  #kontakt .phone {
+    margin-top: 0;
+  }
+  #kontakt form {
+    padding: 22px 16px;
+  }
+  #kontakt fieldset {
+    gap: 16px;
+  }
+  .foot {
+    grid-template-columns: 1fr 1.4fr;
+    gap: 28px 14px;
+    font-size: 14px;
+  }
+  .foot > div:first-child,
+  .foot > div:last-of-type {
+    grid-column: span 2;
+  }
+  .foot {
+    position: relative;
+  }
+  .foot .up {
+    position: absolute;
+    grid-column: auto;
+    grid-row: auto;
+    right: 0;
+    top: 0;
+  }
+  footer .logo {
+    width: 52vw;
+  }
+  .bar {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 9;
+    background: var(--ink);
+    color: white;
+    padding-bottom: env(safe-area-inset-bottom);
+    animation: enter 0.3s;
+    a {
+      height: 54px;
+      font-size: 14px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      border-radius: 0;
+      padding: 0 8px;
+    }
+  }
+}
+@media (max-width: 410px) {
+  header .actions > .cta {
+    display: none;
+  }
+}
+@media (max-width: 365px) {
+  .copy .actions {
+    gap: 12px;
+  }
+  .copy .cta,
+  .copy .link {
+    font-size: 12px;
+    gap: 4px;
+  }
+  .copy .cta {
+    padding: 0 10px;
+  }
+  .copy .tag {
+    letter-spacing: 0;
+    font-size: 8.65px;
+  }
+  .track {
+    width: 8%;
+  }
+  .controls {
+    gap: 8px;
+  }
+  .arrows {
+    gap: 5px;
+  }
+  .diagram button {
+    margin-right: 4px;
+  }
+  .stats strong {
+    font-size: 42px;
+  }
+  aside {
+    padding: 22px 14px;
+  }
+  aside .cta {
+    font-size: 13px;
+  }
+  .foot .logo {
+    width: 48vw;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+@media (max-width: 1030px) {
+  .copy .actions {
+    gap: 1.55vw;
+    white-space: nowrap;
+  }
+  .copy .cta,
+  .copy .link {
+    gap: 6px;
+  }
+  .copy .cta {
+    padding-inline: 1.2vw;
+  }
+  .stats .wrap {
+    align-items: start;
+  }
+}
+@media (min-width: 761px) and (max-width: 930px) {
+  .copy .actions {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .copy .cta,
+  .copy .link {
+    font-size: 14px;
+  }
+  .copy .cta {
+    padding-inline: 18px;
+  }
+  .copy .tag {
+    font-size: 9px;
+  }
+  .copy p {
+    font-size: 15px;
+    margin-block: 22px;
+  }
+}
+@media (max-width: 760px) {
+  .copy .actions {
+    gap: 3vw;
+  }
+  .copy .cta {
+    padding: 0 12px;
+  }
+  .copy p {
+    max-width: 30em;
+  }
+}
+@media (max-width: 365px) {
+  .copy .actions {
+    gap: 10px;
+  }
+  .copy .link svg {
+    display: none;
+  }
+  .copy {
+    padding-block: 26px;
+  }
+  .copy p {
+    font-size: 14px;
+  }
+  .copy .cta {
+    padding: 0 9px;
+  }
+  .copy .cta,
+  .copy .link {
+    font-size: 11.5px;
+    gap: 4px;
+  }
+}
